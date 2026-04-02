@@ -1,0 +1,12 @@
+{
+  "name": "carenavi-post-generator",
+  "version": "1.0.0",
+  "description": "介護情報Xポスト自動生成スクリプト",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate-posts.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.55.0"
+  }
+}
