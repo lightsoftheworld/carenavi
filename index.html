@@ -3,1314 +3,584 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>老人ホーム診断アプリ</title>
+  <title>Carenavi - 親の老人ホーム探しをシンプルに</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     :root {
       --primary: #2E7D6B;
       --primary-light: #4CAF93;
-      --primary-pale: #E8F5F1;
-      --accent: #F4A63A;
-      --danger: #E05252;
-      --warning: #F4A63A;
-      --safe: #2E7D6B;
-      --text: #2C3E50;
+      --text: #1D1D1F;
       --text-light: #6B7280;
-      --bg: #F7FAFA;
-      --white: #FFFFFF;
-      --border: #D1E8E0;
-      --shadow: 0 4px 20px rgba(46,125,107,0.10);
+      --bg-white: #FFFFFF;
+      --bg-light: #F5F5F7;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: var(--bg-white);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ────────────────────────── ナビゲーション ────────────────────────── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E5E5E7;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+      margin-left: 32px;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* ────────────────────────── ヒーローセクション ────────────────────────── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 60px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 700px;
+      padding: 0 40px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 strong {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: var(--text-light);
+      margin-bottom: 48px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 18px 48px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(46, 125, 107, 0.2);
+    }
+
+    .cta-button:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(46, 125, 107, 0.3);
+    }
+
+    .hero-image {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 700px;
+      height: 700px;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect fill="%232E7D6B" width="300" height="300"/><circle cx="150" cy="150" r="80" fill="%234CAF93"/></svg>');
+      background-size: cover;
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-image {
+        width: 500px;
+        height: 500px;
+        right: -150px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+      .hero p {
+        font-size: 18px;
+      }
+      .hero-image {
+        display: none;
+      }
+    }
+
+    /* ────────────────────────── フィーチャーセクション ────────────────────────── */
+    .features {
+      padding: 100px 40px;
+      background: var(--bg-white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header h2 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      font-size: 20px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-light);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, rgba(46, 125, 107, 0.05), rgba(76, 175, 147, 0.05));
+    }
+
+    .feature-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .section-header h2 {
+        font-size: 36px;
+      }
+    }
+
+    /* ────────────────────────── ビジュアルセクション ────────────────────────── */
+    .visual-section {
+      padding: 100px 40px;
+      background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-white) 100%);
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .visual-image {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .visual-content h3 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .visual-content p {
+      font-size: 17px;
+      color: var(--text-light);
+      margin-bottom: 16px;
       line-height: 1.7;
     }
 
-    /* ── ヘッダー ── */
-    .header {
-      background: var(--primary);
-      color: white;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    .header-icon { font-size: 28px; }
-    .header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
-
-    /* ── コンテナ ── */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px 20px 60px;
+    .visual-list {
+      list-style: none;
+      margin-top: 24px;
     }
 
-    /* ── カード ── */
-    .card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    /* ── ウェルカム画面 ── */
-    #welcome-screen {
-      text-align: center;
-    }
-    .welcome-hero {
-      font-size: 56px;
-      margin-bottom: 16px;
-    }
-    .welcome-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-    .welcome-desc {
-      color: var(--text-light);
-      font-size: 15px;
-      margin-bottom: 28px;
-      line-height: 1.8;
-    }
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 32px;
-      text-align: left;
-    }
-    .feature-item {
-      background: var(--primary-pale);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    /* ── ボタン ── */
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 16px 40px;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      letter-spacing: 0.5px;
-    }
-    .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,125,107,0.25); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover { background: var(--primary-pale); }
-    .btn-print {
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 32px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-print:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn-restart {
-      background: #F3F4F6;
+    .visual-list li {
+      font-size: 16px;
       color: var(--text);
-      border: none;
-      border-radius: 12px;
-      padding: 14px 32px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-restart:hover { background: #E5E7EB; }
-
-    /* ── 質問画面 ── */
-    #question-screen { display: none; }
-
-    .progress-area { margin-bottom: 24px; }
-    .progress-label {
+      padding: 12px 0;
       display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--text-light);
-      margin-bottom: 8px;
-    }
-    .progress-bar-bg {
-      height: 8px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--primary-light));
-      border-radius: 99px;
-      transition: width 0.4s ease;
+      align-items: center;
+      gap: 12px;
     }
 
-    .category-badge {
-      display: inline-block;
-      background: var(--primary-pale);
+    .visual-list li:before {
+      content: "✓";
       color: var(--primary);
-      font-size: 12px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 12px;
-    }
-
-    .question-number {
-      font-size: 13px;
-      color: var(--text-light);
-      margin-bottom: 6px;
-    }
-    .question-text {
       font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-      line-height: 1.6;
-    }
-    .question-hint {
-      font-size: 13px;
-      color: var(--text-light);
-      margin-bottom: 24px;
     }
 
-    .choices { display: flex; flex-direction: column; gap: 12px; }
-    .choice-btn {
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      text-align: left;
-      cursor: pointer;
-      font-size: 15px;
-      transition: all 0.2s;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      color: var(--text);
-    }
-    .choice-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-pale);
-    }
-    .choice-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-pale);
-      font-weight: 600;
-    }
-    .choice-label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      background: var(--border);
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-light);
-    }
-    .choice-btn.selected .choice-label {
-      background: var(--primary);
-      color: white;
+    @media (max-width: 768px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .visual-image {
+        height: 300px;
+      }
+      .visual-content h3 {
+        font-size: 28px;
+      }
     }
 
-    .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 28px;
-    }
-
-    /* 用語ポップアップ */
-    .term {
-      border-bottom: 2px dashed var(--primary-light);
-      cursor: pointer;
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .tooltip-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.35);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-    .tooltip-overlay.active { display: flex; }
-    .tooltip-box {
-      background: white;
-      border-radius: 16px;
-      padding: 28px;
-      max-width: 400px;
-      width: 90%;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    }
-    .tooltip-title { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
-    .tooltip-body { font-size: 14px; line-height: 1.8; color: var(--text); margin-bottom: 16px; }
-    .tooltip-close {
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      float: right;
-    }
-
-    /* ── 結果画面 ── */
-    #result-screen { display: none; }
-
-    .result-header {
+    /* ────────────────────────── CTA セクション ────────────────────────── */
+    .cta-section {
+      padding: 100px 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       text-align: center;
-      margin-bottom: 32px;
-    }
-    .result-header h2 { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-    .result-header p { color: var(--text-light); font-size: 14px; }
-
-    .result-section {
-      margin-bottom: 24px;
-    }
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary-pale);
-    }
-
-    /* 緊急度 */
-    .urgency-bar {
-      display: flex;
-      gap: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      height: 16px;
-      margin-bottom: 12px;
-    }
-    .urgency-segment {
-      flex: 1;
-      background: #E5E7EB;
-    }
-    .urgency-segment.active-low { background: #10B981; }
-    .urgency-segment.active-mid { background: #F59E0B; }
-    .urgency-segment.active-high { background: #EF4444; }
-    .urgency-badge {
-      display: inline-block;
-      padding: 6px 20px;
-      border-radius: 99px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .badge-high { background: #FEE2E2; color: #EF4444; }
-    .badge-mid { background: #FEF3C7; color: #D97706; }
-    .badge-low { background: #D1FAE5; color: #059669; }
-
-    .urgency-message {
-      font-size: 14px;
-      color: var(--text);
-      background: var(--primary-pale);
-      padding: 12px 16px;
-      border-radius: 10px;
-      border-left: 4px solid var(--primary);
-    }
-
-    /* 施設タイプ */
-    .facility-cards { display: flex; flex-direction: column; gap: 12px; }
-    .facility-card {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .facility-card.recommended {
-      border-color: var(--primary);
-      background: var(--primary-pale);
-    }
-    .facility-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .facility-tag {
-      display: inline-block;
-      background: var(--primary);
       color: white;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      margin-bottom: 8px;
     }
-    .facility-desc { font-size: 13px; color: var(--text-light); line-height: 1.7; }
-    .facility-cost { font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 6px; }
 
-    /* 費用シミュ */
-    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .cost-table th, .cost-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    .cost-table th { background: var(--primary-pale); color: var(--primary); font-weight: 700; }
-    .cost-table tr:last-child td { border-bottom: none; }
-    .cost-highlight { color: var(--primary); font-weight: 700; }
-
-    /* リスト系 */
-    .check-list { list-style: none; }
-    .check-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .check-list li:last-child { border-bottom: none; }
-    .check-icon { color: var(--primary); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
-
-    /* アクション */
-    .action-steps { display: flex; flex-direction: column; gap: 14px; }
-    .action-step {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .step-num {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .cta-section h2 {
+      font-size: 48px;
       font-weight: 700;
-      font-size: 14px;
-    }
-    .step-body { font-size: 14px; color: var(--text); }
-    .step-title { font-weight: 700; margin-bottom: 2px; }
-    .step-desc { color: var(--text-light); font-size: 13px; }
-
-    /* 介護保険 */
-    .insurance-steps { display: flex; flex-direction: column; gap: 10px; }
-    .ins-step {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px;
-      background: var(--primary-pale);
-      border-radius: 10px;
-    }
-    .ins-num {
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      width: 24px; height: 24px; min-width: 24px;
-      font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .ins-text { font-size: 13px; }
-    .ins-title { font-weight: 700; margin-bottom: 2px; }
-
-    /* 家族リスト */
-    .family-items { display: flex; flex-direction: column; gap: 10px; }
-    .family-item {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 14px;
-    }
-    .family-item strong { color: #92400E; display: block; margin-bottom: 2px; }
-    .family-item span { color: #78350F; font-size: 13px; }
-
-    /* 見学チェックリスト */
-    #checklist-section { display: none; }
-    .checklist-category { margin-bottom: 20px; }
-    .cat-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-pale);
-      padding: 8px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 4px;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-    .checklist-item:last-child { border-bottom: none; }
-    .checklist-checkbox {
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .checklist-checkbox.checked {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: white;
-      font-size: 12px;
-    }
-    .checklist-item-body { flex: 1; }
-    .item-title { font-weight: 600; margin-bottom: 2px; }
-    .item-note { font-size: 12px; color: var(--text-light); line-height: 1.6; }
-
-    .checklist-input-row {
-      display: flex;
-      gap: 12px;
       margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .checklist-input-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
-    .checklist-input-group label { font-size: 12px; color: var(--text-light); font-weight: 600; }
-    .checklist-input {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-    .checklist-input:focus { border-color: var(--primary); }
-
-    .memo-input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      margin-top: 6px;
-      outline: none;
-      resize: none;
-      height: 48px;
-    }
-    .memo-input:focus { border-color: var(--primary); }
-
-    /* 結果ボタン群 */
-    .result-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 32px;
+      line-height: 1.2;
     }
 
-    /* アコーディオン */
-    .accordion-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
+    .cta-section p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      opacity: 0.95;
     }
-    .accordion-arrow {
-      font-size: 18px;
+
+    .cta-button-white {
+      display: inline-block;
+      background: white;
       color: var(--primary);
-      transition: transform 0.2s;
-    }
-    .accordion-body { display: none; padding-top: 14px; }
-    .card.accordion-open .accordion-body { display: block; }
-    .card.accordion-open .accordion-arrow { transform: rotate(180deg); }
-
-    /* 印刷スタイル */
-    @media print {
-      .header, .result-actions, #welcome-screen, #question-screen,
-      .btn-print, .btn-restart, .accordion-header .accordion-arrow,
-      .no-print { display: none !important; }
-      .accordion-body { display: block !important; }
-      #result-screen { display: block !important; }
-      #checklist-section { display: block !important; }
-      .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
-      body { background: white; }
+      padding: 18px 48px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
     }
 
-    @media (max-width: 520px) {
-      .feature-list { grid-template-columns: 1fr; }
-      .container { padding: 20px 14px 50px; }
-      .card { padding: 20px; }
-      .question-text { font-size: 16px; }
+    .cta-button-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .cta-section {
+        padding: 60px 20px;
+      }
+      .cta-section h2 {
+        font-size: 36px;
+      }
+      .cta-section p {
+        font-size: 16px;
+      }
+    }
+
+    /* ────────────────────────── フッター ────────────────────────── */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: #A1A1A6;
+      margin-top: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: var(--primary-light);
+    }
+
+    /* ────────────────────────── アプリ画面 ────────────────────────── */
+    .app-container {
+      display: none;
+      min-height: 100vh;
+    }
+
+    /* ────────────────────────── ユーティリティ ────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0 20px;
+      }
+      .hero-content {
+        padding: 0 20px;
+      }
+      .features, .visual-section, .cta-section, footer {
+        padding: 60px 20px;
+      }
+      .section-header {
+        margin-bottom: 50px;
+      }
+      nav a {
+        margin-left: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0 16px;
+      }
+      .hero h1 {
+        font-size: 40px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      nav {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-icon">🏡</div>
-  <h1>老人ホーム診断アプリ</h1>
-</div>
+<!-- ヘッダー -->
+<header>
+  <a href="#" class="logo">🏡 Carenavi</a>
+  <nav>
+    <a href="#features">特徴</a>
+    <a href="#how-it-works">使い方</a>
+    <a href="#app" onclick="startApp(event)">診断を始める</a>
+  </nav>
+</header>
 
-<!-- ─────────────────────────── ウェルカム画面 ─────────────────────────── -->
-<div class="container">
-<div id="welcome-screen">
-  <div class="card">
-    <div class="welcome-hero">🏠</div>
-    <div class="welcome-title">親の老人ホーム探し、<br>どこから始めればいい？</div>
-    <div class="welcome-desc">
-      介護や医療の知識がなくても大丈夫。<br>
-      10問の質問に答えるだけで、あなたの状況に合った<br>
-      老人ホームの選び方をわかりやすく提案します。
+<!-- ランディングページ -->
+<div id="landing-page">
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <h1>親の老人ホーム探し<br><strong>どこから始めればいい？</strong></h1>
+      <p>10問の質問に答えるだけで、<br>あなたの状況に合った施設選びがわかります。</p>
+      <button class="cta-button" onclick="startApp(event)">診断を始める →</button>
     </div>
-    <div class="feature-list">
-      <div class="feature-item">⏱️ 所要時間：約3〜5分</div>
-      <div class="feature-item">🎯 おすすめ施設タイプを提案</div>
-      <div class="feature-item">💰 費用の目安を表示</div>
-      <div class="feature-item">🚨 緊急度を判定</div>
-      <div class="feature-item">📋 見学チェックリスト</div>
-      <div class="feature-item">🏛️ 介護保険の使い方も案内</div>
-    </div>
-    <button class="btn-primary" onclick="startQuiz()">診断を始める →</button>
-  </div>
-</div>
+  </section>
 
-<!-- ─────────────────────────── 質問画面 ─────────────────────────── -->
-<div id="question-screen">
-  <div class="card">
-    <div class="progress-area">
-      <div class="progress-label">
-        <span id="progress-text">質問 1 / 10</span>
-        <span id="progress-pct">10%</span>
+  <!-- フィーチャーセクション -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <h2>シンプルで、わかりやすい</h2>
+      <p>介護や医療の知識がなくても、ステップバイステップで最適な施設が見つかります。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <h3>約3〜5分</h3>
+        <p>10個のシンプルな質問で完結。忙しい方でも気軽に診断できます。</p>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progress-fill" style="width:10%"></div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>おすすめ施設を提案</h3>
+        <p>あなたの状況に合った老人ホームのタイプを提案します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>費用の目安を表示</h3>
+        <p>月々の費用と年金とのバランスを確認できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚨</div>
+        <h3>緊急度を判定</h3>
+        <p>今すぐ行動すべきか、余裕があるのかが一目でわかります。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>見学チェックリスト</h3>
+        <p>施設見学の際に活用できる詳細なチェックリストが付属します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏛️</div>
+        <h3>介護保険ガイド</h3>
+        <p>申請方法から利用方法まで、わかりやすくお案内します。</p>
       </div>
     </div>
-    <div class="category-badge" id="q-category"></div>
-    <div class="question-number" id="q-number"></div>
-    <div class="question-text" id="q-text"></div>
-    <div class="question-hint" id="q-hint"></div>
-    <div class="choices" id="q-choices"></div>
-    <div class="nav-buttons">
-      <button class="btn-secondary" id="btn-back" onclick="goBack()" style="visibility:hidden">← 戻る</button>
-      <button class="btn-primary" id="btn-next" onclick="goNext()" disabled>次へ →</button>
+  </section>
+
+  <!-- ビジュアルセクション -->
+  <section class="visual-section" id="how-it-works">
+    <div class="section-header">
+      <h2>診断の流れ</h2>
+      <p>4つのシンプルなステップで、最適な施設選びがわかります。</p>
     </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────── 結果画面 ─────────────────────────── -->
-<div id="result-screen">
-
-  <div class="result-header">
-    <h2>📊 診断結果</h2>
-    <p>回答内容をもとに、現在の状況を分析しました</p>
-  </div>
-
-  <!-- ① 緊急度 -->
-  <div class="card result-section" style="margin-bottom:20px">
-    <div class="section-title">🚨 緊急度の判定</div>
-    <div id="urgency-content"></div>
-  </div>
-
-  <!-- ② 施設タイプ -->
-  <div class="card result-section" style="margin-bottom:20px">
-    <div class="section-title">🏠 おすすめの施設タイプ</div>
-    <div id="facility-content"></div>
-  </div>
-
-  <!-- ③ 費用の目安 -->
-  <div class="card result-section" style="margin-bottom:20px">
-    <div class="section-title">💰 費用の目安</div>
-    <div id="cost-content"></div>
-  </div>
-
-  <!-- ④ 介護保険ガイド -->
-  <div class="card accordion-open result-section" style="margin-bottom:20px" id="insurance-card">
-    <div class="accordion-header" onclick="toggleAccordion('insurance-card')">
-      <div class="section-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0">🏛️ 介護保険の使い方</div>
-      <div class="accordion-arrow">▼</div>
-    </div>
-    <div class="accordion-body">
-      <div id="insurance-content"></div>
-    </div>
-  </div>
-
-  <!-- ⑤ 家族で話し合うこと -->
-  <div class="card accordion-open result-section" style="margin-bottom:20px" id="family-card">
-    <div class="accordion-header" onclick="toggleAccordion('family-card')">
-      <div class="section-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0">👨‍👩‍👧 家族で話し合うこと</div>
-      <div class="accordion-arrow">▼</div>
-    </div>
-    <div class="accordion-body">
-      <div id="family-content"></div>
-    </div>
-  </div>
-
-  <!-- ⑥ 次のアクション -->
-  <div class="card result-section" style="margin-bottom:20px">
-    <div class="section-title">👣 次にすること</div>
-    <div id="action-content"></div>
-  </div>
-
-  <!-- ⑦ 見学チェックリスト -->
-  <div class="card result-section" style="margin-bottom:20px">
-    <div class="section-title">📋 施設見学チェックリスト</div>
-    <p style="font-size:14px;color:var(--text-light);margin-bottom:16px">
-      施設を見学する際にこのリストを活用してください。印刷してお使いいただけます。
-    </p>
-    <div style="margin-bottom:16px">
-      <button class="btn-secondary no-print" onclick="toggleChecklist()" id="btn-show-checklist">
-        📋 チェックリストを表示する
-      </button>
-    </div>
-    <div id="checklist-section">
-      <div class="checklist-input-row">
-        <div class="checklist-input-group">
-          <label>施設名</label>
-          <input class="checklist-input" type="text" placeholder="例：〇〇老人ホーム">
-        </div>
-        <div class="checklist-input-group">
-          <label>施設カテゴリ</label>
-          <input class="checklist-input" type="text" placeholder="例：介護付き有料老人ホーム">
-        </div>
-        <div class="checklist-input-group">
-          <label>訪問日時</label>
-          <input class="checklist-input" type="date">
-        </div>
+    <div class="visual-grid" style="margin-top: 60px;">
+      <div class="visual-image">🎯 10個の質問に答える</div>
+      <div class="visual-content">
+        <h3>ステップ1：診断を開始</h3>
+        <p>あなたの親の状況について、10個のシンプルな質問に答えます。財産、認知症の有無、介護度、予算など、施設選びに必要な情報を収集します。</p>
       </div>
-      <div id="checklist-body"></div>
     </div>
-  </div>
+    <div class="visual-grid" style="margin-top: 60px;">
+      <div class="visual-content">
+        <h3>ステップ2：結果を確認</h3>
+        <p>診断結果には、緊急度の判定、おすすめの施設タイプ、費用の目安、必要な手続きなどが表示されます。あなたの状況に合った情報が一目でわかります。</p>
+      </div>
+      <div class="visual-image">📊 結果を表示</div>
+    </div>
+    <div class="visual-grid" style="margin-top: 60px;">
+      <div class="visual-image">📋 チェックリスト作成</div>
+      <div class="visual-content">
+        <h3>ステップ3：見学を準備</h3>
+        <p>施設見学用の詳細なチェックリストが自動作成されます。印刷して施設見学に持参し、比較検討する際に活用できます。</p>
+      </div>
+    </div>
+    <div class="visual-grid" style="margin-top: 60px;">
+      <div class="visual-content">
+        <h3>ステップ4：次のアクションを実行</h3>
+        <p>地域包括支援センターへの相談方法、介護保険の申請手続き、施設選びのポイントなど、具体的な次のアクションがわかります。</p>
+      </div>
+      <div class="visual-image">👣 次のステップへ</div>
+    </div>
+  </section>
 
-  <!-- ボタン群 -->
-  <div class="result-actions no-print">
-    <button class="btn-print" onclick="window.print()">🖨️ 印刷・PDF保存</button>
-    <button class="btn-restart" onclick="restart()">🔄 最初からやり直す</button>
-  </div>
+  <!-- CTA セクション -->
+  <section class="cta-section">
+    <h2>今すぐ始めましょう</h2>
+    <p>介護の知識がなくても、5分で最適な施設選びがわかります。</p>
+    <button class="cta-button-white" onclick="startApp(event)">診断を始める →</button>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <p>&copy; 2024 Carenavi. All rights reserved.</p>
+    <p><a href="#">プライバシーポリシー</a> | <a href="#">利用規約</a> | <a href="#">お問い合わせ</a></p>
+  </footer>
 </div>
-</div><!-- /container -->
 
-<!-- 用語ポップアップ -->
-<div class="tooltip-overlay" id="tooltip-overlay" onclick="closeTooltip()">
-  <div class="tooltip-box" onclick="event.stopPropagation()">
-    <div class="tooltip-title" id="tooltip-title"></div>
-    <div class="tooltip-body" id="tooltip-body"></div>
-    <button class="tooltip-close" onclick="closeTooltip()">閉じる</button>
-  </div>
+<!-- アプリコンテナ（診断アプリを表示） -->
+<div id="app-page" class="app-container">
+  <!-- ここに診断アプリが読み込まれます -->
+  <iframe id="app-iframe" style="width:100%;height:100%;border:none;" src=""></iframe>
 </div>
 
 <script>
-// ═══════════════════════════════════════
-//  データ定義
-// ═══════════════════════════════════════
+  function startApp(e) {
+    e.preventDefault();
+    const landing = document.getElementById('landing-page');
+    const app = document.getElementById('app-page');
+    landing.style.display = 'none';
+    app.style.display = 'block';
 
-const QUESTIONS = [
-  {
-    id: 'Q1', category: '💴 財産・お金の把握',
-    text: '親の資産額、収入額、銀行預金等の引き出し方を把握していますか？',
-    hint: 'いざというとき費用の支払いができるか確認するための質問です。',
-    choices: [
-      '資産額も引き出し方もバッチリ把握している',
-      'だいたいの金額は知っているが、引き出し方は知らない',
-      '全く把握していない（お金の話をしたことがない）',
-      '親が教えてくれない・会話が難しい',
-    ]
-  },
-  {
-    id: 'Q2', category: '📞 親との連絡・面会',
-    text: '親の状況をどの程度把握していますか？',
-    hint: '最近の生活の様子をどのくらい知っているかを確認します。',
-    choices: [
-      '週に数回以上会っている（ほぼ毎日含む）',
-      '月に数回会っている',
-      '年に数回会っている（お盆やお正月など）',
-      'ほとんど会っていない（数年に1回など）',
-    ]
-  },
-  {
-    id: 'Q3', category: '🧠 認知症の状況',
-    text: 'あなたの親に認知症の症状はありますか？',
-    hint: '親子間では判断が難しい場合もあります。「少しでも気になる」場合はBを選んでください。',
-    choices: [
-      '全くない（直前のこともしっかり覚えている）',
-      '少し怪しい・認知症かもしれない（時々あれ？と思う）',
-      '明らかに認知症だと思う（記憶障害や幻覚がある）',
-      '入院して急激におかしくなった（せん妄と言われた）',
-    ]
-  },
-  {
-    id: 'Q4', category: '🚶 歩行・移動の状況',
-    text: '親御さんは、ひとりで歩けますか？',
-    hint: '転倒リスクがあるかどうかも含めて選んでください。',
-    choices: [
-      '手すりなしで100m以上十分に歩ける',
-      '手すりや支えがあれば歩ける（転倒の不安あり）',
-      '立つことはできるが、歩くことはできない',
-      '介助があっても立つことが難しい',
-    ]
-  },
-  {
-    id: 'Q5', category: '🚽 排泄・トイレの状況',
-    text: '親御さんは、ひとりで排泄（トイレ）ができますか？',
-    hint: '介護度を判断する重要な指標のひとつです。',
-    choices: [
-      '問題なくひとりで排泄ができる',
-      '概ねできるが、失敗や後始末の不安がある',
-      '排泄の一連の動作に一部介助（手伝い）が必要',
-      '排泄のほぼ全てに介助が必要（オムツ等）',
-    ]
-  },
-  {
-    id: 'Q6', category: '💰 月々の予算',
-    text: '老人ホームの費用として、月々どのくらいを想定していますか？',
-    hint: '家賃・食費・介護費などの合計です。利用できる年金額も参考にしてください。',
-    choices: [
-      '15万円未満（年金の範囲内で収めたい）',
-      '15〜20万円程度',
-      '20〜30万円程度',
-      '30万円以上でも問題ない',
-    ]
-  },
-  {
-    id: 'Q7', category: '📍 希望エリア',
-    text: '施設の場所として、どのエリアを希望しますか？',
-    hint: '面会のしやすさや緊急時の対応を考えて選んでください。',
-    choices: [
-      '親が今住んでいる地域の近く',
-      '子どもや家族が通いやすい場所',
-      '親が慣れ親しんだ地域（出身地など）',
-      '費用が安ければ遠くても構わない',
-    ]
-  },
-  {
-    id: 'Q8', category: '🏥 医療的な処置の必要性',
-    text: '親御さんは現在、医療的な処置が必要ですか？',
-    hint: '施設によって対応できる医療処置の範囲が異なります。',
-    choices: [
-      '特になし（定期的な通院のみ）',
-      '毎日の服薬管理が必要',
-      '定期的な医療処置が必要（点滴・吸引・インスリン注射など）',
-      '常時医療管理が必要（胃ろう・人工呼吸器など）',
-    ]
-  },
-  {
-    id: 'Q9', category: '👨‍👩‍👧 家族の関わり方',
-    text: '面会や家族のサポートはどのくらい関われそうですか？',
-    hint: '無理のない範囲で正直にお答えください。',
-    choices: [
-      '毎日でも面会・サポートできる',
-      '週に数回は行ける',
-      '月に数回が限界',
-      '遠方なのでほぼ施設にお任せしたい',
-    ]
-  },
-  {
-    id: 'Q10', category: '✨ 重視したいこと',
-    text: '施設選びで一番大切にしたいのはどれですか？',
-    hint: '1つだけ選んでください。',
-    choices: [
-      'アットホームで温かい雰囲気',
-      '設備・安全面の充実',
-      'レクや趣味など生きがいづくり',
-      '医療・介護の専門性の高さ',
-    ]
-  },
-];
-
-// 施設タイプの説明
-const FACILITY_INFO = {
-  'サービス付き高齢者向け住宅（サ高住）': {
-    tag: '自立〜要支援向け',
-    desc: '賃貸住宅に安否確認・生活相談サービスが付いた施設。比較的自立度が高い方向け。外出自由度が高く、在宅サービスを活用しながら暮らせます。',
-    cost: '月額：10〜20万円程度',
-  },
-  '住宅型有料老人ホーム': {
-    tag: '自立〜要介護向け',
-    desc: '食事・生活支援サービスが付いた住宅型施設。介護が必要になったら外部の介護サービスを個別に利用します。',
-    cost: '月額：10〜25万円程度',
-  },
-  'グループホーム（認知症対応型）': {
-    tag: '認知症の方向け',
-    desc: '認知症の方が5〜9人の小規模なグループで共同生活する施設。馴染みのある環境での生活を重視します。要支援2〜要介護5の方が対象。',
-    cost: '月額：15〜20万円程度',
-  },
-  '介護付き有料老人ホーム': {
-    tag: '要介護向け（中〜重度）',
-    desc: '24時間介護スタッフが常駐し、介護・食事・生活支援がセットで受けられる施設。医療対応力は施設により異なります。',
-    cost: '月額：18〜35万円程度',
-  },
-  '特別養護老人ホーム（特養）': {
-    tag: '要介護3以上・低コスト重視',
-    desc: '社会福祉法人等が運営する公的施設。費用が比較的安く、要介護3以上が入居対象。人気が高く入居待ちになることも。',
-    cost: '月額：8〜15万円程度（所得により変動）',
-  },
-  '介護医療院': {
-    tag: '医療依存度が高い方向け',
-    desc: '医療ケアと介護が一体となった施設。胃ろう・人工呼吸器など医療的管理が必要な方でも入居できます。',
-    cost: '月額：12〜20万円程度',
-  },
-};
-
-// 見学チェックリスト
-const CHECKLIST = [
-  {
-    category: '💴 費用の確認', icon: '💴',
-    items: [
-      { title: '月々の費用総額の確認', note: '月々の利用料、追加費用（食事代、介護サービス代など）' },
-      { title: '別途かかる費用の確認', note: '介護費、医療費、オムツ代など日用品費、電気代などが別にかかるケースがないか' },
-      { title: '介護費用の計算方法の確認', note: '介護サービス利用ごとの加算タイプか、要介護度に応じた金額設定かを確認' },
-      { title: '自費サービス発生の可能性', note: '自費サービスが発生する可能性があるか、必ず確認' },
-      { title: '生活保護・減免制度の確認', note: '年金額が少ない方向けの対応、介護保険負担限度額認定証の利用が可能か確認' },
-    ]
-  },
-  {
-    category: '📍 施設の立地', icon: '📍',
-    items: [
-      { title: '家族・親しい人の訪問のしやすさ', note: '家族や親しい人が訪問しやすい場所か' },
-      { title: '近隣の商業施設・お店', note: '近隣に買い物ができる商業施設やお店があるか' },
-      { title: '地域の医療機関との連携', note: '地域の医療機関との連携が取れているか' },
-      { title: '駐車場の広さ・有無', note: '駐車場の広さや、車を停めやすいかを確認（特に郊外施設）' },
-    ]
-  },
-  {
-    category: '👩‍⚕️ 介護の内容とスタッフの質', icon: '👩‍⚕️',
-    items: [
-      { title: '夜勤者の人数', note: '入居者数に対し夜勤者が何名か確認（例：入居者40人に対し1名か2名か3名か）' },
-      { title: '食事の調理方法', note: '食事は冷凍食品を温めて提供か、現地で食材から作っているか確認' },
-      { title: '夕食の時間', note: '夕食の時間（早すぎないか）を確認' },
-      { title: 'スタッフ・入居者の様子', note: '介護スタッフや入居者の言動や表情（自然なあいさつ等）を確認' },
-      { title: '面会・外出の制限', note: '面会や外出の回数や時間に制限があるか' },
-      { title: '本人一人での外出の可否', note: '本人一人での外出が認められるか' },
-      { title: 'リハビリ・レクリエーション・年間行事', note: 'リハビリやレクリエーション、年間行事等はどのようなものがあるか、外出の機会はあるか' },
-    ]
-  },
-  {
-    category: '🏢 施設の設備と環境', icon: '🏢',
-    items: [
-      { title: '居室の環境', note: '居室の広さ、窓からの景色、採光具合を確認' },
-      { title: 'バリアフリー対応', note: 'バリアフリー対応が整っているか' },
-      { title: '共用スペース', note: '共用スペースの快適さ、エレベーターの数や広さを確認' },
-      { title: '面談スペース', note: '居室以外の面談スペースがあるか' },
-      { title: '駐車スペース', note: '駐車場にいつも駐車スペースがあるか' },
-      { title: '清潔感・におい', note: '玄関やフロアのにおい、お風呂の清潔感などを確認' },
-    ]
-  },
-  {
-    category: '📝 入居条件・契約内容', icon: '📝',
-    items: [
-      { title: '入居の条件と選考基準', note: '施設ごとの入居条件と選考基準を確認' },
-      { title: '減免制度の利用可否', note: '減免制度の利用が可能か確認（特に特養、ケアハウス等）' },
-      { title: '契約内容の詳細', note: '入居契約の内容、解約時の条件、退去後の費用を詳細に確認' },
-      { title: '持参できる荷物の確認', note: '持参できる荷物の内容を確認' },
-      { title: '入院時の退去の可能性と条件', note: '入院した後に退去となる可能性の有無、退去となる条件を確認' },
-    ]
-  },
-  {
-    category: '💡 その他・見学の進め方', icon: '💡',
-    items: [
-      { title: '検索サイト・自治体HPの活用', note: '「みんなの介護」などの検索サイトや、居住地の市のHP（老人ホームの一覧等）を活用' },
-      { title: '複数の施設見学', note: 'できれば3か所以上施設を見学' },
-      { title: '余裕を持った準備', note: '入居決定から入居まで時間がかかるため（約2週間程度）、余裕をもって探す' },
-      { title: '現状に合った施設の検討', note: '入居後、状態が変化した時は、状態に合った老人ホームを再度探すことを考慮' },
-    ]
-  },
-];
-
-// 用語辞書
-const TERMS = {
-  '要介護度': '介護がどのくらい必要かを示す指標。要支援1・2、要介護1〜5の7段階があります。数字が大きいほど介護が多く必要な状態です。介護保険サービスを利用するためには、市区町村に申請して「要介護認定」を受ける必要があります。',
-  '介護保険': '40歳以上の人が加入する社会保険。介護が必要になったとき、費用の一部（1〜3割）を自己負担するだけでサービスを利用できます。残りは保険から支払われます。',
-  '地域包括支援センター': '高齢者の生活をサポートするための総合相談窓口。介護の相談から始まり、介護保険の申請代行、施設の紹介など幅広く支援してくれます。市区町村に設置されており、無料で相談できます。',
-  '特養': '特別養護老人ホームの略。社会福祉法人等が運営する公的な介護施設で、費用が比較的安い。要介護3以上が入居条件で、入居待ちになることも多いです。',
-  '要介護認定': '介護がどのくらい必要かを市区町村が調査・判定する手続き。申請から結果が出るまで約1か月かかります。認定を受けると介護保険サービスを利用できるようになります。',
-  'サ高住': 'サービス付き高齢者向け住宅の略。安否確認と生活相談サービスが付いた賃貸住宅です。介護が必要な場合は外部の介護サービスを別途利用します。',
-};
-
-// ═══════════════════════════════════════
-//  アプリの状態
-// ═══════════════════════════════════════
-let currentQ = 0;
-let answers = new Array(10).fill(null);
-
-// ═══════════════════════════════════════
-//  画面遷移
-// ═══════════════════════════════════════
-function startQuiz() {
-  document.getElementById('welcome-screen').style.display = 'none';
-  document.getElementById('question-screen').style.display = 'block';
-  currentQ = 0;
-  answers = new Array(10).fill(null);
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const q = QUESTIONS[currentQ];
-  const pct = Math.round(((currentQ + 1) / 10) * 100);
-
-  document.getElementById('progress-text').textContent = `質問 ${currentQ + 1} / 10`;
-  document.getElementById('progress-pct').textContent = pct + '%';
-  document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('q-category').textContent = q.category;
-  document.getElementById('q-number').textContent = `Q${currentQ + 1}`;
-  document.getElementById('q-text').textContent = q.text;
-  document.getElementById('q-hint').textContent = q.hint;
-
-  const choicesEl = document.getElementById('q-choices');
-  choicesEl.innerHTML = '';
-  q.choices.forEach((c, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice-btn' + (answers[currentQ] === i ? ' selected' : '');
-    btn.innerHTML = `<span class="choice-label">${'ABCD'[i]}</span><span>${c}</span>`;
-    btn.onclick = () => selectAnswer(i);
-    choicesEl.appendChild(btn);
-  });
-
-  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
-  document.getElementById('btn-next').disabled = answers[currentQ] === null;
-  document.getElementById('btn-next').textContent = currentQ === 9 ? '結果を見る 🎯' : '次へ →';
-}
-
-function selectAnswer(idx) {
-  answers[currentQ] = idx;
-  document.querySelectorAll('.choice-btn').forEach((btn, i) => {
-    btn.classList.toggle('selected', i === idx);
-    btn.querySelector('.choice-label').style.background = i === idx ? 'var(--primary)' : '';
-    btn.querySelector('.choice-label').style.color = i === idx ? 'white' : '';
-  });
-  document.getElementById('btn-next').disabled = false;
-}
-
-function goNext() {
-  if (answers[currentQ] === null) return;
-  if (currentQ === 9) {
-    showResult();
-  } else {
-    currentQ++;
-    renderQuestion();
-  }
-}
-
-function goBack() {
-  if (currentQ > 0) { currentQ--; renderQuestion(); }
-}
-
-function restart() {
-  document.getElementById('result-screen').style.display = 'none';
-  document.getElementById('welcome-screen').style.display = 'block';
-  document.getElementById('checklist-section').style.display = 'none';
-  document.getElementById('btn-show-checklist').textContent = '📋 チェックリストを表示する';
-  currentQ = 0;
-  answers = new Array(10).fill(null);
-}
-
-// ═══════════════════════════════════════
-//  診断ロジック
-// ═══════════════════════════════════════
-function calcScores() {
-  // A=0, B=1, C=2, D=3
-  const q3 = answers[2]; // 認知症
-  const q4 = answers[3]; // 歩行
-  const q5 = answers[4]; // 排泄
-  const q8 = answers[7]; // 医療
-  const q6 = answers[5]; // 予算
-  const q2 = answers[1]; // 面会頻度
-  const q9 = answers[8]; // 家族の関わり
-  const q10 = answers[9]; // 重視
-
-  const careScore = q3 + q4 + q5; // 0〜9
-  const medicalScore = q8;         // 0〜3
-  const totalNeed = careScore + medicalScore; // 0〜12
-
-  // 緊急度
-  let urgency;
-  if (totalNeed >= 8 || q2 >= 2) {
-    urgency = 'high';
-  } else if (totalNeed >= 4) {
-    urgency = 'mid';
-  } else {
-    urgency = 'low';
+    // アプリ本体のHTMLを inline で読み込む
+    // （後で診断アプリのコードをここに埋め込む）
+    loadDiagnosisApp();
   }
 
-  // 施設タイプ推薦
-  let facilities = [];
-  if (medicalScore === 3) {
-    facilities.push('介護医療院');
-  }
-  if (q3 >= 2) {
-    facilities.push('グループホーム（認知症対応型）');
-  }
-  if (careScore >= 6 || (careScore >= 4 && q6 <= 1)) {
-    facilities.push('特別養護老人ホーム（特養）');
-  }
-  if (careScore >= 3 && careScore <= 7 && medicalScore <= 2) {
-    facilities.push('介護付き有料老人ホーム');
-  }
-  if (careScore <= 3 && medicalScore <= 1) {
-    facilities.push('住宅型有料老人ホーム');
-    facilities.push('サービス付き高齢者向け住宅（サ高住）');
-  }
-  if (facilities.length === 0) {
-    facilities = ['介護付き有料老人ホーム'];
+  function loadDiagnosisApp() {
+    // ここに診断アプリのJavaScript/HTMLを統合します
+    // 暫定的にランディングページのみ表示
   }
 
-  return { urgency, facilities, careScore, medicalScore, totalNeed, q6, q2, q9, q10 };
-}
-
-// ═══════════════════════════════════════
-//  結果画面の描画
-// ═══════════════════════════════════════
-function showResult() {
-  document.getElementById('question-screen').style.display = 'none';
-  document.getElementById('result-screen').style.display = 'block';
-
-  const scores = calcScores();
-  renderUrgency(scores);
-  renderFacilities(scores);
-  renderCost(scores);
-  renderInsurance();
-  renderFamily(scores);
-  renderActions(scores);
-  renderChecklist();
-}
-
-// ① 緊急度
-function renderUrgency({ urgency, totalNeed }) {
-  const map = {
-    high: { label: '緊急度：高', cls: 'badge-high', msg: '今すぐ行動を始めましょう。施設探しには想定より時間がかかります。まず地域包括支援センターに連絡し、介護保険の申請（要介護認定）を進めてください。' },
-    mid:  { label: '緊急度：中', cls: 'badge-mid', msg: '早めに動き始めることをおすすめします。施設の見学を始めつつ、介護保険の申請も準備しておきましょう。' },
-    low:  { label: '緊急度：低', cls: 'badge-low', msg: 'まだ少し余裕があります。焦らず情報収集から始めましょう。ただし、特養（特別養護老人ホーム）は入居待ちが長い場合があるため、早めに相談しておくと安心です。' },
-  };
-  const info = map[urgency];
-
-  const segs = ['low', 'mid', 'high'];
-  const bar = segs.map(s => `<div class="urgency-segment ${s === urgency ? 'active-' + s : ''}"></div>`).join('');
-
-  document.getElementById('urgency-content').innerHTML = `
-    <div class="urgency-bar">${bar}</div>
-    <span class="urgency-badge ${info.cls}">${info.label}</span>
-    <div class="urgency-message">${info.msg}</div>
-  `;
-}
-
-// ② 施設タイプ
-function renderFacilities({ facilities }) {
-  const html = facilities.map((name, i) => {
-    const info = FACILITY_INFO[name] || { tag: '', desc: name, cost: '' };
-    return `
-      <div class="facility-card ${i === 0 ? 'recommended' : ''}">
-        ${i === 0 ? '<span class="facility-tag">⭐ 最もおすすめ</span>' : ''}
-        <div class="facility-name">${name}</div>
-        <div style="font-size:12px;color:var(--text-light);margin-bottom:6px">【${info.tag}】</div>
-        <div class="facility-desc">${info.desc}</div>
-        <div class="facility-cost">💰 ${info.cost}</div>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('facility-content').innerHTML = `<div class="facility-cards">${html}</div>`;
-}
-
-// ③ 費用の目安
-function renderCost({ q6 }) {
-  const budgets = [
-    { range: '15万円未満', pension: '国民年金（月6〜7万円）でもある程度まかなえる水準', types: 'サ高住・住宅型有料老人ホーム・特養（要介護3以上）', note: '特養は費用が安いですが、入居待ちがある場合があります。' },
-    { range: '15〜20万円', pension: '厚生年金（月12〜15万円）に少し足すイメージ', types: 'グループホーム・住宅型有料老人ホーム', note: '多くの施設が対応できる価格帯です。' },
-    { range: '20〜30万円', pension: '貯蓄の取り崩しが月数万円発生するケースも', types: '介護付き有料老人ホーム（中級）', note: 'サービスや設備の充実した施設を選べます。' },
-    { range: '30万円以上', pension: '資産や私的年金の活用が必要', types: '介護付き有料老人ホーム（高級）・介護医療院', note: '医療対応力が高く、手厚いサービスを受けられます。' },
-  ];
-  const b = budgets[q6];
-  document.getElementById('cost-content').innerHTML = `
-    <table class="cost-table">
-      <tr><th>想定予算</th><td class="cost-highlight">${b.range}</td></tr>
-      <tr><th>年金との関係</th><td>${b.pension}</td></tr>
-      <tr><th>対応しやすい施設</th><td>${b.types}</td></tr>
-      <tr><th>アドバイス</th><td>${b.note}</td></tr>
-    </table>
-    <p style="font-size:12px;color:var(--text-light);margin-top:12px">※ 上記は目安です。要介護度や地域によって大きく異なります。必ず各施設に確認してください。</p>
-  `;
-}
-
-// ④ 介護保険
-function renderInsurance() {
-  document.getElementById('insurance-content').innerHTML = `
-    <p style="font-size:14px;color:var(--text-light);margin-bottom:14px">
-      介護保険を使うには「<span class="term" onclick="showTerm('要介護認定')">要介護認定</span>」を受ける必要があります。まだ申請していない場合は早めに手続きを進めましょう。
-    </p>
-    <div class="insurance-steps">
-      <div class="ins-step">
-        <div class="ins-num">1</div>
-        <div class="ins-text">
-          <div class="ins-title">市区町村の窓口または地域包括支援センターに相談</div>
-          <div style="font-size:12px;color:var(--text-light)">「介護保険の申請をしたい」と伝えれば案内してもらえます</div>
-        </div>
-      </div>
-      <div class="ins-step">
-        <div class="ins-num">2</div>
-        <div class="ins-text">
-          <div class="ins-title">申請書を提出（本人または家族が行える）</div>
-          <div style="font-size:12px;color:var(--text-light)">必要書類：介護保険被保険者証、医療保険証、印鑑</div>
-        </div>
-      </div>
-      <div class="ins-step">
-        <div class="ins-num">3</div>
-        <div class="ins-text">
-          <div class="ins-title">認定調査員が自宅を訪問（約30〜60分）</div>
-          <div style="font-size:12px;color:var(--text-light)">日常生活の状況や医療機関の意見書をもとに判定されます</div>
-        </div>
-      </div>
-      <div class="ins-step">
-        <div class="ins-num">4</div>
-        <div class="ins-text">
-          <div class="ins-title">約1か月で認定結果が届く</div>
-          <div style="font-size:12px;color:var(--text-light)">要支援1〜2 / 要介護1〜5のいずれかに認定されます</div>
-        </div>
-      </div>
-      <div class="ins-step">
-        <div class="ins-num">5</div>
-        <div class="ins-text">
-          <div class="ins-title">認定後、ケアマネジャーと施設を探す</div>
-          <div style="font-size:12px;color:var(--text-light)">ケアマネジャーが施設選びをサポートしてくれます</div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-// ⑤ 家族で話し合うこと
-function renderFamily({ q6, q9 }) {
-  const items = [
-    { title: '💰 費用の分担', body: '月々の費用をどこから出すか（親の年金・貯蓄・子どもの支援など）を事前に確認しておきましょう。' },
-    { title: '📍 施設の場所', body: '親の希望する地域と、子どもが通いやすい場所のバランスを話し合いましょう。' },
-    { title: '👤 誰が主担当になるか', body: '兄弟・姉妹がいる場合、連絡・手続き・面会の主担当を決めておくとスムーズです。' },
-    { title: '🏠 本人の意向確認', body: '「施設に入ること」「どんな生活をしたいか」など、できれば親本人の気持ちを聞いておきましょう。' },
-    { title: '📋 今後の医療方針', body: '万が一のとき（延命措置など）についても、元気なうちに話し合っておくと安心です。' },
-  ];
-  const html = items.map(i => `
-    <div class="family-item">
-      <strong>${i.title}</strong>
-      <span>${i.body}</span>
-    </div>
-  `).join('');
-  document.getElementById('family-content').innerHTML = `<div class="family-items">${html}</div>`;
-}
-
-// ⑥ 次のアクション
-function renderActions({ urgency, q8 }) {
-  const steps = [
-    { num: 1, title: '地域包括支援センターに連絡する', desc: '「老人ホームの相談をしたい」と伝えるだけでOK。費用は無料。市区町村名＋「地域包括支援センター」で検索できます。' },
-    { num: 2, title: '介護保険の申請（要介護認定）を進める', desc: 'まだ申請していない場合は市区町村窓口か地域包括支援センターへ。施設の多くは要介護認定が入居条件です。' },
-    { num: 3, title: '候補施設を3か所以上リストアップする', desc: '「みんなの介護」「LIFULL介護」などのサイトで地域・施設タイプから検索できます。' },
-    { num: 4, title: '施設に見学の予約を入れる', desc: '見学は無料。このチェックリストを印刷して持参すると比較しやすくなります。' },
-    { num: 5, title: '入居申し込みと入居調整', desc: '気に入った施設に申し込みます。特養は待機期間があるため早めに申請を。入居まで約2週間〜数か月かかる場合があります。' },
-  ];
-  const html = steps.map(s => `
-    <div class="action-step">
-      <div class="step-num">${s.num}</div>
-      <div class="step-body">
-        <div class="step-title">${s.title}</div>
-        <div class="step-desc">${s.desc}</div>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('action-content').innerHTML = `<div class="action-steps">${html}</div>`;
-}
-
-// ⑦ 見学チェックリスト
-function renderChecklist() {
-  const html = CHECKLIST.map(cat => `
-    <div class="checklist-category">
-      <div class="cat-title">${cat.category}</div>
-      ${cat.items.map((item, i) => `
-        <div class="checklist-item">
-          <div class="checklist-checkbox" onclick="toggleCheck(this)" title="クリックでチェック">
-          </div>
-          <div class="checklist-item-body">
-            <div class="item-title">${item.title}</div>
-            <div class="item-note">${item.note}</div>
-            <textarea class="memo-input no-print" placeholder="メモ…" rows="2"></textarea>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `).join('');
-  document.getElementById('checklist-body').innerHTML = html;
-}
-
-function toggleChecklist() {
-  const sec = document.getElementById('checklist-section');
-  const btn = document.getElementById('btn-show-checklist');
-  if (sec.style.display === 'none') {
-    sec.style.display = 'block';
-    btn.textContent = '📋 チェックリストを非表示にする';
-  } else {
-    sec.style.display = 'none';
-    btn.textContent = '📋 チェックリストを表示する';
+  function backToLanding() {
+    document.getElementById('app-page').style.display = 'none';
+    document.getElementById('landing-page').style.display = 'block';
   }
-}
-
-function toggleCheck(el) {
-  el.classList.toggle('checked');
-  el.textContent = el.classList.contains('checked') ? '✓' : '';
-}
-
-// ═══════════════════════════════════════
-//  アコーディオン
-// ═══════════════════════════════════════
-function toggleAccordion(id) {
-  document.getElementById(id).classList.toggle('accordion-open');
-}
-
-// ═══════════════════════════════════════
-//  用語ポップアップ
-// ═══════════════════════════════════════
-function showTerm(term) {
-  const body = TERMS[term];
-  if (!body) return;
-  document.getElementById('tooltip-title').textContent = term;
-  document.getElementById('tooltip-body').textContent = body;
-  document.getElementById('tooltip-overlay').classList.add('active');
-}
-function closeTooltip() {
-  document.getElementById('tooltip-overlay').classList.remove('active');
-}
 </script>
+
 </body>
 </html>
