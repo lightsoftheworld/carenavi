@@ -1062,7 +1062,7 @@ function calcScores() {
 
   // 緊急度
   let urgency;
-  if (totalNeed >= 8 || q2 >= 2) {
+  if (totalNeed >= 8) {
     urgency = 'high';
   } else if (totalNeed >= 4) {
     urgency = 'mid';
@@ -1233,7 +1233,21 @@ function renderFamily({ q6, q9 }) {
 }
 
 // ⑥ 次のアクション
-function renderActions({ urgency, q8 }) {
+function renderActions({ urgency, q8, q2 }) {
+  let contentHtml = '';
+
+  // Q2が3（ほとんど会わない）の場合の注意メッセージ
+  if (q2 === 3) {
+    contentHtml += `
+      <div style="background: var(--primary-pale); border: 2px solid var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+        <div style="font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px;">⚠️ 親の状況把握が急務です</div>
+        <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+          親御さんの健康状態、生活状況、経済状況（資産・年金）について、できるだけ早く正確な情報を集めてください。これがないと、施設選びや介護保険の申請がスムーズに進みません。
+        </div>
+      </div>
+    `;
+  }
+
   const steps = [
     { num: 1, title: '地域包括支援センターに連絡する', desc: '「老人ホームの相談をしたい」と伝えるだけでOK。費用は無料。市区町村名＋「地域包括支援センター」で検索できます。' },
     { num: 2, title: '介護保険の申請（要介護認定）を進める', desc: 'まだ申請していない場合は市区町村窓口か地域包括支援センターへ。施設の多くは要介護認定が入居条件です。' },
@@ -1250,7 +1264,7 @@ function renderActions({ urgency, q8 }) {
       </div>
     </div>
   `).join('');
-  document.getElementById('action-content').innerHTML = `<div class="action-steps">${html}</div>`;
+  document.getElementById('action-content').innerHTML = contentHtml + `<div class="action-steps">${html}</div>`;
 }
 
 // ⑦ 見学チェックリスト
